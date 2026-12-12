@@ -59,9 +59,11 @@ class StringIndexingTests(unittest.TestCase):
         with self.assertRaises(TypeError):
             self.run_source('x="hello"["1"]')
 
-    def test_negative_index_rejected(self):
+    #FINAL PROJECT: negative indexing
+    #change to test that x="hello"[-6] throws an out of scope error
+    def test_too_negative_index_rejected(self):
         with self.assertRaises(IndexError):
-            self.run_source('x="hello"[-1]')
+            self.run_source('x="hello"[-6]')
 
     def test_index_equal_to_the_length_rejected(self):
         with self.assertRaises(IndexError):

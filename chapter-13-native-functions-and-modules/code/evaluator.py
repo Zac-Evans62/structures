@@ -171,18 +171,18 @@ IMPORT_FUNCTION = make_native_function("import", ["path"], import_program)
 
 
 def require_index(index, base):
-    # ===== CHAPTER 9 =====
-    # An index must be an integer, or a float with no fractional part:
-    # 3.0 is accepted, 3.5 is not. Python treats bool as a subtype of int,
-    # so it is excluded explicitly rather than by accident. No negative
-    # indices, and no silent growth on assignment: both directions of
-    # out-of-range access raise the same error. The same rules apply to a
-    # list and to a string.
+    #FINAL PROJECT: negative indexing
+    # A negative index counts back from the end: -1 is the last element and -length is the first.
+    # anything below -length (and every index of an empty list or string) is still out of range. 
+    # Reading and indexed list assignment both call this function, so both gain the same rule. 
+    # Slice bounds use require_slice_bound and stay nonnegative.
     if type(index) is bool or type(index) not in (int, float):
         raise TypeError("Index must be an integer")
     if type(index) is float and not index.is_integer():
         raise TypeError("Index must be an integer")
     index = int(index)
+    if index < 0:
+        index = index + len(base)
     if not (0 <= index < len(base)):
         raise IndexError("Index out of range")
     return index

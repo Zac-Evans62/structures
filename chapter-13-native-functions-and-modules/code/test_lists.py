@@ -82,9 +82,11 @@ class ListTests(unittest.TestCase):
         with self.assertRaises(TypeError):
             self.run_source('a=[1, 2, 3]; x=a["0"]')
 
-    def test_negative_index_rejected(self):
+    #FINAL PROJECT: negative indexing
+    # change to test that a[-4] throws an out of scope error
+    def test_too_negative_index_rejected(self):
         with self.assertRaises(IndexError):
-            self.run_source('a=[1, 2, 3]; x=a[-1]')
+            self.run_source('a=[1, 2, 3]; x=a[-4]')
 
     def test_out_of_range_index_rejected(self):
         with self.assertRaises(IndexError):
